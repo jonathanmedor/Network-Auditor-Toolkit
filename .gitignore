@@ -1,0 +1,11 @@
+# Scan & report artifacts (keep synthetic sample outputs only if intentional)
+*.nmap
+*.gnmap
+*.xml
+*.log
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
