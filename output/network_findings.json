@@ -1,0 +1,170 @@
+﻿{
+    "summary":  {
+                    "audit_timestamp":  "2026-12-10T16:45:00Z",
+                    "nmap_source":  "sample_nmap_scan.xml",
+                    "policy_version":  "1.0.0",
+                    "hosts_scanned":  5,
+                    "compliant_hosts":  1,
+                    "total_findings":  7,
+                    "by_severity":  {
+                                        "Critical":  4,
+                                        "High":  2,
+                                        "Medium":  1,
+                                        "Low":  0
+                                    }
+                },
+    "hosts":  [
+                  {
+                      "host_ip":  "10.20.10.10",
+                      "hostname":  "srv-web-dmz-01",
+                      "zone":  "DMZ",
+                      "role":  "web_dmz",
+                      "open_ports":  "80/tcp, 443/tcp, 23/tcp, 445/tcp",
+                      "finding_count":  2,
+                      "status":  "Non-Compliant"
+                  },
+                  {
+                      "host_ip":  "10.20.20.15",
+                      "hostname":  "srv-app-01",
+                      "zone":  "App-Tier",
+                      "role":  "app_server",
+                      "open_ports":  "22/tcp, 443/tcp, 8443/tcp, 6379/tcp, 8080/tcp",
+                      "finding_count":  2,
+                      "status":  "Non-Compliant"
+                  },
+                  {
+                      "host_ip":  "10.20.30.20",
+                      "hostname":  "srv-db-01",
+                      "zone":  "DB-Tier",
+                      "role":  "db_server",
+                      "open_ports":  "22/tcp, 5432/tcp, 3389/tcp",
+                      "finding_count":  1,
+                      "status":  "Non-Compliant"
+                  },
+                  {
+                      "host_ip":  "10.20.99.5",
+                      "hostname":  "srv-jump-01",
+                      "zone":  "Mgmt-VLAN",
+                      "role":  "mgmt_jump",
+                      "open_ports":  "22/tcp, 443/tcp",
+                      "finding_count":  0,
+                      "status":  "Compliant"
+                  },
+                  {
+                      "host_ip":  "10.20.20.99",
+                      "hostname":  "rogue-dev-vm",
+                      "zone":  "Unclassified",
+                      "role":  "Unregistered",
+                      "open_ports":  "21/tcp, 8000/tcp",
+                      "finding_count":  2,
+                      "status":  "Non-Compliant"
+                  }
+              ],
+    "findings":  [
+                     {
+                         "finding_id":  "NET-001",
+                         "check_code":  "NET-PROHIB-001",
+                         "severity":  "Critical",
+                         "category":  "Prohibited Service Exposed",
+                         "host_ip":  "10.20.10.10",
+                         "hostname":  "srv-web-dmz-01",
+                         "zone":  "DMZ",
+                         "role":  "web_dmz",
+                         "port":  "23/tcp",
+                         "service":  "telnet (Linux telnetd)",
+                         "summary":  "Globally prohibited port 23/tcp (Telnet) is open on srv-web-dmz-01. Unencrypted remote administration prohibited; use SSH.",
+                         "framework_refs":  "CIS 4.8, CIS 12.2, NIST 800-53 CM-7, SC-7",
+                         "recommended_action":  "Disable Telnet service immediately and enforce host/perimeter firewall deny rule for port 23."
+                     },
+                     {
+                         "finding_id":  "NET-002",
+                         "check_code":  "NET-PROHIB-001",
+                         "severity":  "Critical",
+                         "category":  "Prohibited Service Exposed",
+                         "host_ip":  "10.20.10.10",
+                         "hostname":  "srv-web-dmz-01",
+                         "zone":  "DMZ",
+                         "role":  "web_dmz",
+                         "port":  "445/tcp",
+                         "service":  "microsoft-ds (Samba smbd)",
+                         "summary":  "Globally prohibited port 445/tcp (SMB) is open on srv-web-dmz-01. SMB exposed outside file-server tier increases lateral movement/ransomware risk.",
+                         "framework_refs":  "CIS 4.8, CIS 12.2, NIST 800-53 CM-7, SC-7",
+                         "recommended_action":  "Disable SMB service immediately and enforce host/perimeter firewall deny rule for port 445."
+                     },
+                     {
+                         "finding_id":  "NET-003",
+                         "check_code":  "NET-PROHIB-001",
+                         "severity":  "Critical",
+                         "category":  "Prohibited Service Exposed",
+                         "host_ip":  "10.20.20.15",
+                         "hostname":  "srv-app-01",
+                         "zone":  "App-Tier",
+                         "role":  "app_server",
+                         "port":  "6379/tcp",
+                         "service":  "redis (Redis key-value store)",
+                         "summary":  "Globally prohibited port 6379/tcp (Redis) is open on srv-app-01. Unauthenticated in-memory datastore port must be bound to localhost only.",
+                         "framework_refs":  "CIS 4.8, CIS 12.2, NIST 800-53 CM-7, SC-7",
+                         "recommended_action":  "Disable Redis service immediately and enforce host/perimeter firewall deny rule for port 6379."
+                     },
+                     {
+                         "finding_id":  "NET-006",
+                         "check_code":  "NET-ROGUE-001",
+                         "severity":  "Critical",
+                         "category":  "Undocumented Host",
+                         "host_ip":  "10.20.20.99",
+                         "hostname":  "rogue-dev-vm",
+                         "zone":  "Unclassified",
+                         "role":  "Unregistered",
+                         "port":  "21/tcp, 8000/tcp",
+                         "service":  "Multiple",
+                         "summary":  "Active host 10.20.20.99 (rogue-dev-vm) is not registered in authorized network inventory.",
+                         "framework_refs":  "CIS 1.1, CIS 1.2, NIST 800-53 CM-8",
+                         "recommended_action":  "Quarantine switch port/VLAN, identify asset owner, and either decommission or onboard into CMDB."
+                     },
+                     {
+                         "finding_id":  "NET-007",
+                         "check_code":  "NET-PROHIB-001",
+                         "severity":  "High",
+                         "category":  "Prohibited Service Exposed",
+                         "host_ip":  "10.20.20.99",
+                         "hostname":  "rogue-dev-vm",
+                         "zone":  "Unclassified",
+                         "role":  "Unregistered",
+                         "port":  "21/tcp",
+                         "service":  "ftp (vsftpd)",
+                         "summary":  "Globally prohibited port 21/tcp (FTP) is open on rogue-dev-vm. Cleartext file transfer protocol prohibited; use SFTP.",
+                         "framework_refs":  "CIS 4.8, CIS 12.2, NIST 800-53 CM-7, SC-7",
+                         "recommended_action":  "Disable FTP service immediately and enforce host/perimeter firewall deny rule for port 21."
+                     },
+                     {
+                         "finding_id":  "NET-005",
+                         "check_code":  "NET-PROHIB-001",
+                         "severity":  "High",
+                         "category":  "Prohibited Service Exposed",
+                         "host_ip":  "10.20.30.20",
+                         "hostname":  "srv-db-01",
+                         "zone":  "DB-Tier",
+                         "role":  "db_server",
+                         "port":  "3389/tcp",
+                         "service":  "ms-wbt-server (xrdp)",
+                         "summary":  "Globally prohibited port 3389/tcp (RDP) is open on srv-db-01. Direct RDP exposure violates bastion-only administration policy.",
+                         "framework_refs":  "CIS 4.8, CIS 12.2, NIST 800-53 CM-7, SC-7",
+                         "recommended_action":  "Disable RDP service immediately and enforce host/perimeter firewall deny rule for port 3389."
+                     },
+                     {
+                         "finding_id":  "NET-004",
+                         "check_code":  "NET-DRIFT-001",
+                         "severity":  "Medium",
+                         "category":  "Unauthorized Open Port",
+                         "host_ip":  "10.20.20.15",
+                         "hostname":  "srv-app-01",
+                         "zone":  "App-Tier",
+                         "role":  "app_server",
+                         "port":  "8080/tcp",
+                         "service":  "http-proxy (debug-server)",
+                         "summary":  "Port 8080/tcp (http-proxy (debug-server)) is open on srv-app-01 but not approved in the \u0027app_server\u0027 baseline.",
+                         "framework_refs":  "CIS 4.8, NIST 800-53 CM-7",
+                         "recommended_action":  "Verify business justification; disable unapproved service or submit a formal firewall/baseline change request."
+                     }
+                 ]
+}

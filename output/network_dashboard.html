@@ -1,0 +1,60 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Network Baseline &amp; Segmentation Audit Dashboard</title>
+<style>
+  :root { --bg:#0f172a; --surface:#1e293b; --s2:#0b1220; --border:#334155; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); }
+  .wrap { max-width:1320px; margin:0 auto; padding:28px 24px 48px; }
+  header { border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:22px; }
+  h1 { margin:0; font-size:1.6rem; }
+  .meta { color:var(--muted); font-size:0.88rem; margin-top:4px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin-bottom:24px; }
+  .kpi { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:16px; }
+  .kpi-l { color:var(--muted); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.05em; }
+  .kpi-v { font-size:1.65rem; font-weight:700; margin-top:4px; }
+  h2 { font-size:1.05rem; margin:22px 0 10px; }
+  .tbl { overflow-x:auto; background:var(--surface); border:1px solid var(--border); border-radius:10px; }
+  table { width:100%; border-collapse:collapse; font-size:0.86rem; }
+  th,td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--border); vertical-align:top; }
+  th { background:var(--s2); color:var(--muted); font-size:0.74rem; text-transform:uppercase; }
+  code { background:var(--s2); padding:2px 5px; border-radius:4px; font-size:0.8rem; }
+  .sub { color:var(--muted); font-size:0.77rem; margin-top:2px; }
+  .badge { display:inline-block; padding:3px 9px; border-radius:999px; font-size:0.75rem; font-weight:700; }
+  .badge-critical { background:rgba(239,68,68,0.18); color:#fca5a5; border:1px solid #ef4444; }
+  .badge-high { background:rgba(249,115,22,0.18); color:#fdba74; border:1px solid #f97316; }
+  .badge-medium { background:rgba(234,179,8,0.18); color:#fde047; border:1px solid #eab308; }
+  .badge-ok { background:rgba(16,185,129,0.18); color:#6ee7b7; border:1px solid #10b981; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Network Baseline &amp; Segmentation Audit Dashboard</h1>
+    <div class="meta">Audit Timestamp: <code>2026-12-10T16:45:00Z</code> &middot; Source: <code>sample_nmap_scan.xml</code> &middot; Policy v<code>1.0.0</code></div>
+  </header>
+  <div class="kpis">
+    <div class="kpi"><div class="kpi-l">Hosts Scanned</div><div class="kpi-v" style="color:var(--accent);">5</div></div>
+    <div class="kpi"><div class="kpi-l">Compliant Hosts</div><div class="kpi-v" style="color:#10b981;">1</div></div>
+    <div class="kpi"><div class="kpi-l">Critical Findings</div><div class="kpi-v" style="color:#ef4444;">4</div></div>
+    <div class="kpi"><div class="kpi-l">High / Medium</div><div class="kpi-v" style="color:#f97316;">2 / 1</div></div>
+  </div>
+  <h2>Host Compliance Summary</h2>
+  <div class="tbl"><table><thead><tr><th>Host IP</th><th>Hostname</th><th>Zone</th><th>Role</th><th>Open Ports</th><th>Status</th></tr></thead><tbody><tr><td><code>10.20.10.10</code></td><td>srv-web-dmz-01</td><td>DMZ</td><td>web_dmz</td><td><code>80/tcp, 443/tcp, 23/tcp, 445/tcp</code></td><td><span class='badge badge-high'>Non-Compliant</span></td></tr>
+<tr><td><code>10.20.20.15</code></td><td>srv-app-01</td><td>App-Tier</td><td>app_server</td><td><code>22/tcp, 443/tcp, 8443/tcp, 6379/tcp, 8080/tcp</code></td><td><span class='badge badge-high'>Non-Compliant</span></td></tr>
+<tr><td><code>10.20.30.20</code></td><td>srv-db-01</td><td>DB-Tier</td><td>db_server</td><td><code>22/tcp, 5432/tcp, 3389/tcp</code></td><td><span class='badge badge-high'>Non-Compliant</span></td></tr>
+<tr><td><code>10.20.99.5</code></td><td>srv-jump-01</td><td>Mgmt-VLAN</td><td>mgmt_jump</td><td><code>22/tcp, 443/tcp</code></td><td><span class='badge badge-ok'>Compliant</span></td></tr>
+<tr><td><code>10.20.20.99</code></td><td>rogue-dev-vm</td><td>Unclassified</td><td>Unregistered</td><td><code>21/tcp, 8000/tcp</code></td><td><span class='badge badge-high'>Non-Compliant</span></td></tr></tbody></table></div>
+  <h2>Baseline &amp; Segmentation Findings (7)</h2>
+  <div class="tbl"><table><thead><tr><th>ID</th><th>Severity</th><th>Category &amp; Summary</th><th>Host / Zone</th><th>Port / Service</th><th>Frameworks</th><th>Recommended Action</th></tr></thead><tbody><tr><td><code>NET-001</code></td><td><span class='badge badge-critical'>Critical</span></td><td><strong>Prohibited Service Exposed</strong><div class='sub'>Globally prohibited port 23/tcp (Telnet) is open on srv-web-dmz-01. Unencrypted remote administration prohibited; use SSH.</div></td><td><code>10.20.10.10</code><div class='sub'>srv-web-dmz-01 (DMZ)</div></td><td><code>23/tcp</code><div class='sub'>telnet (Linux telnetd)</div></td><td>CIS 4.8, CIS 12.2, NIST 800-53 CM-7, SC-7</td><td>Disable Telnet service immediately and enforce host/perimeter firewall deny rule for port 23.</td></tr>
+<tr><td><code>NET-002</code></td><td><span class='badge badge-critical'>Critical</span></td><td><strong>Prohibited Service Exposed</strong><div class='sub'>Globally prohibited port 445/tcp (SMB) is open on srv-web-dmz-01. SMB exposed outside file-server tier increases lateral movement/ransomware risk.</div></td><td><code>10.20.10.10</code><div class='sub'>srv-web-dmz-01 (DMZ)</div></td><td><code>445/tcp</code><div class='sub'>microsoft-ds (Samba smbd)</div></td><td>CIS 4.8, CIS 12.2, NIST 800-53 CM-7, SC-7</td><td>Disable SMB service immediately and enforce host/perimeter firewall deny rule for port 445.</td></tr>
+<tr><td><code>NET-003</code></td><td><span class='badge badge-critical'>Critical</span></td><td><strong>Prohibited Service Exposed</strong><div class='sub'>Globally prohibited port 6379/tcp (Redis) is open on srv-app-01. Unauthenticated in-memory datastore port must be bound to localhost only.</div></td><td><code>10.20.20.15</code><div class='sub'>srv-app-01 (App-Tier)</div></td><td><code>6379/tcp</code><div class='sub'>redis (Redis key-value store)</div></td><td>CIS 4.8, CIS 12.2, NIST 800-53 CM-7, SC-7</td><td>Disable Redis service immediately and enforce host/perimeter firewall deny rule for port 6379.</td></tr>
+<tr><td><code>NET-006</code></td><td><span class='badge badge-critical'>Critical</span></td><td><strong>Undocumented Host</strong><div class='sub'>Active host 10.20.20.99 (rogue-dev-vm) is not registered in authorized network inventory.</div></td><td><code>10.20.20.99</code><div class='sub'>rogue-dev-vm (Unclassified)</div></td><td><code>21/tcp, 8000/tcp</code><div class='sub'>Multiple</div></td><td>CIS 1.1, CIS 1.2, NIST 800-53 CM-8</td><td>Quarantine switch port/VLAN, identify asset owner, and either decommission or onboard into CMDB.</td></tr>
+<tr><td><code>NET-007</code></td><td><span class='badge badge-high'>High</span></td><td><strong>Prohibited Service Exposed</strong><div class='sub'>Globally prohibited port 21/tcp (FTP) is open on rogue-dev-vm. Cleartext file transfer protocol prohibited; use SFTP.</div></td><td><code>10.20.20.99</code><div class='sub'>rogue-dev-vm (Unclassified)</div></td><td><code>21/tcp</code><div class='sub'>ftp (vsftpd)</div></td><td>CIS 4.8, CIS 12.2, NIST 800-53 CM-7, SC-7</td><td>Disable FTP service immediately and enforce host/perimeter firewall deny rule for port 21.</td></tr>
+<tr><td><code>NET-005</code></td><td><span class='badge badge-high'>High</span></td><td><strong>Prohibited Service Exposed</strong><div class='sub'>Globally prohibited port 3389/tcp (RDP) is open on srv-db-01. Direct RDP exposure violates bastion-only administration policy.</div></td><td><code>10.20.30.20</code><div class='sub'>srv-db-01 (DB-Tier)</div></td><td><code>3389/tcp</code><div class='sub'>ms-wbt-server (xrdp)</div></td><td>CIS 4.8, CIS 12.2, NIST 800-53 CM-7, SC-7</td><td>Disable RDP service immediately and enforce host/perimeter firewall deny rule for port 3389.</td></tr>
+<tr><td><code>NET-004</code></td><td><span class='badge badge-medium'>Medium</span></td><td><strong>Unauthorized Open Port</strong><div class='sub'>Port 8080/tcp (http-proxy (debug-server)) is open on srv-app-01 but not approved in the &#39;app_server&#39; baseline.</div></td><td><code>10.20.20.15</code><div class='sub'>srv-app-01 (App-Tier)</div></td><td><code>8080/tcp</code><div class='sub'>http-proxy (debug-server)</div></td><td>CIS 4.8, NIST 800-53 CM-7</td><td>Verify business justification; disable unapproved service or submit a formal firewall/baseline change request.</td></tr></tbody></table></div>
+</div>
+</body>
+</html>

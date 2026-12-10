@@ -1,0 +1,86 @@
+{
+  "policy_version": "1.0.0",
+  "description": "Synthetic enterprise baseline port, service, and network segmentation policy (RFC 1918 lab subnets).",
+  "zones": {
+    "DMZ": {
+      "cidr": "10.20.10.0/24",
+      "description": "External-facing web and reverse proxy tier",
+      "allowed_outbound_zones": ["App-Tier"],
+      "denied_outbound_zones": ["DB-Tier", "Mgmt-VLAN"]
+    },
+    "App-Tier": {
+      "cidr": "10.20.20.0/24",
+      "description": "Internal application and API servers",
+      "allowed_outbound_zones": ["DB-Tier"],
+      "denied_outbound_zones": ["Mgmt-VLAN"]
+    },
+    "DB-Tier": {
+      "cidr": "10.20.30.0/24",
+      "description": "Restricted database storage subnet",
+      "allowed_outbound_zones": [],
+      "denied_outbound_zones": ["DMZ", "Mgmt-VLAN"]
+    },
+    "Mgmt-VLAN": {
+      "cidr": "10.20.99.0/24",
+      "description": "Out-of-band bastion and administrative management network",
+      "allowed_outbound_zones": ["DMZ", "App-Tier", "DB-Tier"],
+      "denied_outbound_zones": []
+    }
+  },
+  "host_inventory": [
+    {
+      "ip": "10.20.10.10",
+      "hostname": "srv-web-dmz-01",
+      "zone": "DMZ",
+      "role": "web_dmz",
+      "owner": "Web Platform Team"
+    },
+    {
+      "ip": "10.20.20.15",
+      "hostname": "srv-app-01",
+      "zone": "App-Tier",
+      "role": "app_server",
+      "owner": "Application Engineering"
+    },
+    {
+      "ip": "10.20.30.20",
+      "hostname": "srv-db-01",
+      "zone": "DB-Tier",
+      "role": "db_server",
+      "owner": "Database Operations"
+    },
+    {
+      "ip": "10.20.99.5",
+      "hostname": "srv-jump-01",
+      "zone": "Mgmt-VLAN",
+      "role": "mgmt_jump",
+      "owner": "Infrastructure Security"
+    }
+  ],
+  "role_baselines": {
+    "web_dmz": {
+      "allowed_tcp_ports": [80, 443],
+      "prohibited_tcp_ports": [21, 22, 23, 445, 3389, 5432]
+    },
+    "app_server": {
+      "allowed_tcp_ports": [22, 443, 8443],
+      "prohibited_tcp_ports": [21, 23, 445, 3389, 6379]
+    },
+    "db_server": {
+      "allowed_tcp_ports": [22, 5432],
+      "prohibited_tcp_ports": [21, 23, 80, 445, 3389]
+    },
+    "mgmt_jump": {
+      "allowed_tcp_ports": [22, 443],
+      "prohibited_tcp_ports": [21, 23, 80, 445, 5900]
+    }
+  },
+  "global_prohibited_ports": {
+    "21": { "service": "FTP", "severity": "High", "reason": "Cleartext file transfer protocol prohibited; use SFTP." },
+    "23": { "service": "Telnet", "severity": "Critical", "reason": "Unencrypted remote administration prohibited; use SSH." },
+    "445": { "service": "SMB", "severity": "Critical", "reason": "SMB exposed outside file-server tier increases lateral movement/ransomware risk." },
+    "3389": { "service": "RDP", "severity": "High", "reason": "Direct RDP exposure violates bastion-only administration policy." },
+    "5900": { "service": "VNC", "severity": "High", "reason": "Unencrypted/weak remote desktop protocol prohibited." },
+    "6379": { "service": "Redis", "severity": "Critical", "reason": "Unauthenticated in-memory datastore port must be bound to localhost only." }
+  }
+}

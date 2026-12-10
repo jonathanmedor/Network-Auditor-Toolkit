@@ -1,7 +1,8 @@
-# Scan & report artifacts (keep synthetic sample outputs only if intentional)
+# Scan & report artifacts (keep synthetic test fixtures)
 *.nmap
 *.gnmap
 *.xml
+!tests/sample_nmap_scan.xml
 *.log
 
 # IDE / OS

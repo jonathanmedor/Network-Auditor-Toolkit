@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<nmaprun scanner="nmap" args="nmap -sT -sV -Pn -oX sample_nmap_scan.xml 10.20.10.10 10.20.20.15 10.20.30.20 10.20.99.5" start="1796918400" startstr="Thu Dec 10 16:00:00 2026" version="7.95">
+  <host>
+    <status state="up" reason="user-set"/>
+    <address addr="10.20.10.10" addrtype="ipv4"/>
+    <hostnames><hostname name="srv-web-dmz-01" type="PTR"/></hostnames>
+    <ports>
+      <port protocol="tcp" portid="80"><state state="open"/><service name="http" product="nginx" version="1.26.1"/></port>
+      <port protocol="tcp" portid="443"><state state="open"/><service name="https" product="nginx" version="1.26.1"/></port>
+      <port protocol="tcp" portid="23"><state state="open"/><service name="telnet" product="Linux telnetd"/></port>
+      <port protocol="tcp" portid="445"><state state="open"/><service name="microsoft-ds" product="Samba smbd"/></port>
+    </ports>
+  </host>
+  <host>
+    <status state="up" reason="user-set"/>
+    <address addr="10.20.20.15" addrtype="ipv4"/>
+    <hostnames><hostname name="srv-app-01" type="PTR"/></hostnames>
+    <ports>
+      <port protocol="tcp" portid="22"><state state="open"/><service name="ssh" product="OpenSSH" version="9.6"/></port>
+      <port protocol="tcp" portid="443"><state state="open"/><service name="https" product="envoy"/></port>
+      <port protocol="tcp" portid="8443"><state state="open"/><service name="https-alt" product="uvicorn"/></port>
+      <port protocol="tcp" portid="6379"><state state="open"/><service name="redis" product="Redis key-value store"/></port>
+      <port protocol="tcp" portid="8080"><state state="open"/><service name="http-proxy" product="debug-server"/></port>
+    </ports>
+  </host>
+  <host>
+    <status state="up" reason="user-set"/>
+    <address addr="10.20.30.20" addrtype="ipv4"/>
+    <hostnames><hostname name="srv-db-01" type="PTR"/></hostnames>
+    <ports>
+      <port protocol="tcp" portid="22"><state state="open"/><service name="ssh" product="OpenSSH" version="9.6"/></port>
+      <port protocol="tcp" portid="5432"><state state="open"/><service name="postgresql" product="PostgreSQL DB" version="16.2"/></port>
+      <port protocol="tcp" portid="3389"><state state="open"/><service name="ms-wbt-server" product="xrdp"/></port>
+    </ports>
+  </host>
+  <host>
+    <status state="up" reason="user-set"/>
+    <address addr="10.20.99.5" addrtype="ipv4"/>
+    <hostnames><hostname name="srv-jump-01" type="PTR"/></hostnames>
+    <ports>
+      <port protocol="tcp" portid="22"><state state="open"/><service name="ssh" product="OpenSSH" version="9.6"/></port>
+      <port protocol="tcp" portid="443"><state state="open"/><service name="https" product="teleport-proxy"/></port>
+    </ports>
+  </host>
+  <host>
+    <status state="up" reason="user-set"/>
+    <address addr="10.20.20.99" addrtype="ipv4"/>
+    <hostnames><hostname name="rogue-dev-vm" type="PTR"/></hostnames>
+    <ports>
+      <port protocol="tcp" portid="21"><state state="open"/><service name="ftp" product="vsftpd"/></port>
+      <port protocol="tcp" portid="8000"><state state="open"/><service name="http" product="SimpleHTTPServer"/></port>
+    </ports>
+  </host>
+</nmaprun>
