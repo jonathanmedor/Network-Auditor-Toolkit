@@ -2,6 +2,8 @@
 
 <img width="1351" height="1004" alt="network Baseline and Segmentation Audit" src="https://github.com/user-attachments/assets/ddafc2f5-b8d4-474a-8a49-e59192e7d790" />
 
+---
+
 Automated, **read-only by default** PowerShell and Bash utilities for auditing Windows and Linux endpoints, reconciling Nmap XML (`-oX`) scan results against a shared JSON port and network segmentation baseline, and generating audit-ready compliance deliverables.
 
 ---
